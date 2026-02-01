@@ -2,14 +2,40 @@
  * For more details on how to configure Wrangler, refer to:
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
-{
+ {
+
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "feedback-triage",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-01-28",
+	
 	"observability": {
 		"enabled": true
+	},
+	
+	"d1_databases": [
+	{
+		"binding": "feedback_db",
+		"database_name": "feedback_db",
+		"database_id": "3e7c7b81-4513-43dd-9104-944411d8b41a",
+		"preview_database_id": "c57483b1-4c1e-4a5f-9564-2fc5d2fb8072"
 	}
+	],
+	"r2_buckets": [
+	{
+		"binding": "ATTACHMENTS_BUCKET",
+		"bucket_name": "feedback-attachments",
+		"preview_bucket_name": "feedback-attachments-preview"
+	}
+	],
+
+	"ai": {
+		"binding": "AI"
+	}
+	  
+
+	  
+  
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
