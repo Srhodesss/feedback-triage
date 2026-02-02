@@ -165,3 +165,9 @@ dist
 .env*
 !.env.example
 .wrangler/
+node_modules/
+.DS_Store
+*.mov
+*.mp4
+*.png
+out.bin
